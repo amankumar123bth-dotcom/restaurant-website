@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saffron Restaurant | Best Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Saffron<span>Restaurant.</span></h2>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#booking">Booking</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#booking" class="nav-btn">Book Table</a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">WELCOME TO SAFFRON RESTAURANT</p>
+            <h1>Enjoy Delicious<br>Food With Your Family</h1>
+            <p>
+                Fresh ingredients, amazing taste and unforgettable
+                dining experiences.
+            </p>
+            <a href="#menu" class="main-btn">Explore Menu</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
+                 alt="Restaurant interior">
+        </div>
+
+        <div class="about-content">
+            <p class="tagline">ABOUT OUR RESTAURANT</p>
+            <h2>We Serve Delicious Food Since 2010</h2>
+            <p>
+                Welcome to Foodie House. We prepare fresh and tasty
+                food with love. Our restaurant is the perfect place
+                to enjoy memorable moments with your family and friends.
+            </p>
+            <a href="#menu" class="main-btn">Discover More</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section section" id="menu">
+        <div class="section-heading">
+            <p class="tagline">OUR SPECIAL MENU</p>
+            <h2>Popular Food Items</h2>
+        </div>
+
+        <div class="menu-grid">
+
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+                     alt="Burger">
+                <div class="food-info">
+                    <h3>Cheese Burger</h3>
+                    <p>Fresh and tasty cheese burger.</p>
+                    <div class="food-bottom">
+                        <strong>₹149</strong>
+                        <button onclick="addToCart('Cheese Burger',149)">Add +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo- pizza"
+                     alt="Pizza"
+                     onerror="this.src='https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=700'">
+                <div class="food-info">
+                    <h3>Italian Pizza</h3>
+                    <p>Cheesy pizza with fresh toppings.</p>
+                    <div class="food-bottom">
+                        <strong>₹249</strong>
+                        <button onclick="addToCart('Italian Pizza',249)">Add +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700"
+                     alt="Grilled food">
+                <div class="food-info">
+                    <h3>Grilled Special</h3>
+                    <p>Delicious grilled special dish.</p>
+                    <div class="food-bottom">
+                        <strong>₹199</strong>
+                        <button onclick="addToCart('Grilled Special',199)">Add +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=700"
+                     alt="Noodles">
+                <div class="food-info">
+                    <h3>Special Noodles</h3>
+                    <p>Hot and spicy noodles.</p>
+                    <div class="food-bottom">
+                        <strong>₹129</strong>
+                        <button onclick="addToCart('Special Noodles',129)">Add +</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cart">
+            <h3>Your Cart</h3>
+            <p id="cartItems">No items added yet.</p>
+            <h3 id="cartTotal">Total: ₹0</h3>
+            <button class="main-btn" onclick="checkout()">Order on WhatsApp</button>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section section" id="booking">
+        <div class="section-heading">
+            <p class="tagline">ONLINE RESERVATION</p>
+            <h2>Book Your Table</h2>
+        </div>
+
+        <form id="bookingForm" class="booking-form">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="tel" id="phone" placeholder="Phone Number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <input type="date" id="date" required>
+            <input type="time" id="time" required>
+
+            <select id="guests" required>
+                <option value="">Number of Guests</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 Persons</option>
+                <option value="3">3 Persons</option>
+                <option value="4">4 Persons</option>
+                <option value="5">5 Persons</option>
+                <option value="6">6 Persons</option>
+            </select>
+
+            <textarea id="message" placeholder="Special Request"></textarea>
+
+            <button type="submit" class="main-btn">
+                Book Now
+            </button>
+        </form>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section section" id="contact">
+        <div class="section-heading">
+            <p class="tagline">CONTACT US</p>
+            <h2>Visit Our Restaurant</h2>
+        </div>
+
+        <div class="contact-details">
+            <p><strong>Address:</strong> Your Restaurant Address, India</p>
+            <p><strong>Phone:</strong> +91 7091998437</p>
+            <p><strong>Email:</strong> info@foodiehouse.com</p>
+            <p><strong>Opening Hours:</strong> 10 AM - 11 PM</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>Saffron Restaurant.</h2>
+        <p>Good Food, Good Mood!</p>
+        <p>© 2026 Saffron Restaurant. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
